@@ -1,0 +1,2785 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дюшины рецепты — Сборник ТТК</title>
+  <!-- Telegram Mini App SDK (безопасно подключается и вне Telegram) -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- Векторный SVG favicon с эмблемой канала «ДЮШИНЫ РЕЦЕПТЫ» -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='56' fill='%23F4EFE6' stroke='%239E3B24' stroke-width='6'/%3E%3Ccircle cx='60' cy='60' r='47' fill='none' stroke='%23C8963E' stroke-width='2.5'/%3E%3Crect x='24' y='52' width='72' height='16' rx='6' transform='rotate(-26 60 60)' fill='%23C8963E' stroke='%231F1C18' stroke-width='2.5'/%3E%3Cpath d='M34 66 C34 42, 86 42, 86 66 C86 80, 34 80, 34 66 Z' fill='%23FAF7F0' stroke='%231F1C18' stroke-width='3'/%3E%3Cpath d='M52 44 L60 54 L68 44' fill='none' stroke='%231F1C18' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    /* =====================================================================
+     * 1. ПАЛИТРА И ОФОРМЛЕНИЕ ОФИЦИАЛЬНОГО БЛАНКА ТТК ОБЩЕПИТА СССР / ГОСТ
+     * ===================================================================== */
+    :root {
+      --bg-outer: #E5DEC9;
+      --bg-paper: #F4EFE6;
+      --bg-card: #FAF7F0;
+      --bg-card-alt: #EAE2D1;
+      --ink: #1F1C18;
+      --ink-muted: #5A5347;
+      --accent: #9E3B24;
+      --gold: #C8963E;
+      --stamp-blue: #1B4965;
+      --olive-ok: #2D6A4F;
+      --rule-line: #C6BA9F;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-outer);
+      background-image:
+        radial-gradient(rgba(31, 28, 24, 0.1) 1px, transparent 0),
+        linear-gradient(to bottom, rgba(255, 253, 248, 0.5), rgba(220, 210, 190, 0.5));
+      background-size: 20px 20px, 100% 100%;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .serif {
+      font-family: Georgia, "Times New Roman", Times, serif;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    .page-wrapper {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+
+    .ttk-sheet {
+      background-color: var(--bg-paper);
+      border: 2px solid var(--ink);
+      box-shadow: 0 0 0 4px var(--bg-card), 0 0 0 6px var(--ink), 0 14px 32px rgba(31, 28, 24, 0.16);
+      border-radius: 3px;
+    }
+
+    /* =====================================================================
+     * 2. ШАПКА БЛАНКА С ВИНТАЖНЫМ ШТАМПОМ-ЛОГОТИПОМ «ДЮШИНЫ РЕЦЕПТЫ»
+     * ===================================================================== */
+    .ttk-header {
+      background-color: var(--bg-card);
+      border-bottom: 2px solid var(--ink);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex: 1 1 540px;
+    }
+
+    .brand-emblem {
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 5px rgba(31, 28, 24, 0.14));
+    }
+
+    .header-meta {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .badge-channel {
+      background-color: var(--accent);
+      color: var(--bg-card);
+      border: 1px solid var(--gold);
+      padding: 3px 9px;
+      border-radius: 3px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+    }
+
+    .badge-tg {
+      background-color: var(--stamp-blue);
+      color: var(--bg-card);
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 10.5px;
+    }
+
+    .ttk-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .ttk-subtitle {
+      font-size: 15px;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stamp-red {
+      border: 2.5px solid var(--accent);
+      color: var(--accent);
+      padding: 7px 14px;
+      border-radius: 4px;
+      text-align: center;
+      transform: rotate(-1.5deg);
+      box-shadow: inset 0 0 0 1px rgba(158, 59, 36, 0.3);
+      user-select: none;
+      background-color: rgba(250, 247, 240, 0.92);
+    }
+
+    .stamp-red .s-top { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; }
+    .stamp-red .s-mid { font-size: 12px; font-weight: 700; margin-top: 2px; }
+    .stamp-red .s-bot { font-size: 10px; margin-top: 2px; }
+
+    .stamp-blue {
+      border: 2px solid var(--stamp-blue);
+      color: var(--stamp-blue);
+      padding: 6px 12px;
+      border-radius: 4px;
+      text-align: center;
+      transform: rotate(1deg);
+      box-shadow: inset 0 0 0 1px rgba(27, 73, 101, 0.25);
+      user-select: none;
+    }
+
+    /* =====================================================================
+     * 3. КРУПНЫЙ 2-КНОПОЧНЫЙ ПЕРЕКЛЮЧАТЕЛЬ БЛЮД (БЕЗ ПРОКРУТКИ)
+     * ===================================================================== */
+    .dish-switcher-bar {
+      background-color: var(--bg-card-alt);
+      border-bottom: 2px solid var(--ink);
+      padding: 14px 24px;
+    }
+
+    .dish-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      overflow: visible;
+    }
+
+    @media (max-width: 640px) {
+      .dish-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dish-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 6px;
+      border: 2px solid var(--rule-line);
+      background-color: var(--bg-card);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .dish-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .dish-btn.active {
+      border: 2.5px solid var(--accent);
+      background-color: #FFFDF8;
+      box-shadow: 0 3px 10px rgba(158, 59, 36, 0.14);
+    }
+
+    .dish-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dish-icon {
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .dish-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dish-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .dish-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background-color: rgba(31, 28, 24, 0.1);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .dish-btn.active .dish-pill {
+      background-color: var(--accent);
+      color: var(--bg-card);
+    }
+
+    /* =====================================================================
+     * 4. ПАНЕЛЬ ПАРАМЕТРОВ РАСЧЁТА (РЕЦЕПТУРА, 3 РЕЖИМА, РАЗДЕЛКА, KPI)
+     * ===================================================================== */
+    .calc-controls {
+      background-color: rgba(234, 226, 209, 0.55);
+      border-bottom: 2px solid var(--ink);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .brand-cluster { flex-direction: column; align-items: flex-start; }
+      .brand-emblem { width: 96px; height: 96px; }
+      .ttk-header, .dish-switcher-bar, .calc-controls, .main-body { padding: 16px; }
+      .ttk-title { font-size: 20px; }
+    }
+
+    .choice-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--rule-line);
+      border-radius: 6px;
+      padding: 13px 15px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+      color: var(--ink);
+    }
+
+    .choice-card:hover {
+      border-color: var(--ink);
+    }
+
+    .choice-card.active-accent {
+      border: 2px solid var(--accent);
+      background-color: #FFFDF8;
+    }
+
+    .choice-card.active-blue {
+      border: 2px solid var(--stamp-blue);
+      background-color: #FFFDF8;
+    }
+
+    .choice-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .pill-accent { background-color: var(--accent); color: var(--bg-card); }
+    .pill-neutral { background-color: rgba(31, 28, 24, 0.12); color: var(--ink); }
+
+    .choice-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 5px;
+    }
+
+    .input-box-panel {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--rule-line);
+      border-radius: 6px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mode-switch-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 480px) {
+      .mode-switch-row { grid-template-columns: 1fr; }
+    }
+
+    .mode-btn {
+      padding: 8px 6px;
+      border-radius: 5px;
+      border: 1.5px solid var(--rule-line);
+      background-color: var(--bg-paper);
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 11.5px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .mode-btn.active {
+      border: 2px solid var(--ink);
+      background-color: var(--bg-card-alt);
+      color: var(--ink);
+    }
+
+    .qty-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-step {
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid var(--ink);
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn-step:hover {
+      background-color: var(--bg-card-alt);
+    }
+
+    .qty-input {
+      width: 104px;
+      height: 38px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      border: 2px solid var(--ink);
+      border-radius: 5px;
+      background-color: #FFFFFF;
+      color: var(--ink);
+    }
+
+    .qty-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .preset-btn {
+      padding: 6px 10px;
+      border-radius: 4px;
+      border: 1.5px solid var(--rule-line);
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      border: 2px solid var(--accent);
+      background-color: var(--bg-card-alt);
+      color: var(--accent);
+    }
+
+    /* =====================================================================
+     * 5. РОВНАЯ 4-КОЛОНОЧНАЯ СЕТКА ВКЛАДОК БЕЗ ГОРИЗОНТАЛЬНОГО СКРОЛЛА
+     * ===================================================================== */
+    .nav-bar {
+      background-color: var(--bg-card-alt);
+      border-bottom: 2px solid var(--ink);
+      padding: 12px 16px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      overflow: visible;
+    }
+
+    @media (max-width: 620px) {
+      .nav-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .nav-btn {
+      padding: 11px 10px;
+      border-radius: 5px;
+      border: 1.5px solid var(--rule-line);
+      background-color: var(--bg-card);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .nav-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg-card);
+    }
+
+    .nav-badge {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-size: 11px;
+      background-color: rgba(31, 28, 24, 0.12);
+      color: inherit;
+    }
+
+    .nav-btn.active .nav-badge {
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* =====================================================================
+     * 6. ОСНОВНОЕ СОДЕРЖИМОЕ, СВОДНЫЕ КАРТОЧКИ И ТАБЛИЦЫ ТТК
+     * ===================================================================== */
+    .main-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .tab-panel.hidden {
+      display: none !important;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--rule-line);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+
+    .kpi-card.kpi-main {
+      border: 2px solid var(--ink);
+    }
+
+    .kpi-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .kpi-val {
+      font-size: 21px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--ink);
+    }
+
+    .kpi-val.c-accent { color: var(--accent); }
+    .kpi-val.c-blue { color: var(--stamp-blue); }
+    .kpi-val.c-olive { color: var(--olive-ok); }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .doc-card {
+      background-color: var(--bg-card);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .doc-card-head {
+      background-color: var(--bg-card-alt);
+      border-bottom: 2px solid var(--ink);
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .doc-card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .doc-card-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .tag-box {
+      background-color: var(--ink);
+      color: var(--bg-card);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tag-box.accent {
+      background-color: var(--accent);
+    }
+
+    table.ttk-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table.ttk-table th {
+      background-color: var(--bg-paper);
+      border-bottom: 1.5px solid var(--rule-line);
+      padding: 10px 16px;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-align: left;
+    }
+
+    table.ttk-table th.num,
+    table.ttk-table td.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    table.ttk-table td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--rule-line);
+      font-size: 14px;
+    }
+
+    table.ttk-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.ttk-table tr.group-row td {
+      background-color: rgba(234, 226, 209, 0.42);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      padding: 8px 16px;
+    }
+
+    table.ttk-table tr.total-row td {
+      background-color: rgba(234, 226, 209, 0.78);
+      border-top: 2px solid var(--ink);
+      font-weight: 700;
+    }
+
+    .note-strip {
+      background-color: var(--bg-paper);
+      border-top: 1px solid var(--rule-line);
+      padding: 11px 18px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+     * 7. СПИСОК ЗАКУПКИ
+     * ===================================================================== */
+    .shop-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px;
+      background-color: var(--bg-card-alt);
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .btn-action {
+      padding: 9px 14px;
+      border-radius: 5px;
+      border: 1.5px solid var(--ink);
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-action:hover { background-color: var(--bg-card-alt); }
+
+    .btn-action.primary {
+      background-color: var(--stamp-blue);
+      border-color: var(--stamp-blue);
+      color: var(--bg-card);
+    }
+
+    .progress-wrap {
+      background-color: var(--bg-paper);
+      border-bottom: 1.5px solid var(--rule-line);
+      padding: 12px 18px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--bg-card-alt);
+      border: 1px solid var(--rule-line);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--olive-ok);
+      transition: width 0.25s ease;
+    }
+
+    .shop-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--rule-line);
+      cursor: pointer;
+    }
+
+    .shop-item:last-child { border-bottom: none; }
+    .shop-item:hover { background-color: var(--bg-paper); }
+    .shop-item.checked { opacity: 0.55; }
+    .shop-item.checked .shop-name,
+    .shop-item.checked .shop-qty { text-decoration: line-through; }
+
+    .shop-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .shop-cb {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--olive-ok);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .shop-name { font-weight: 700; font-size: 14.5px; }
+    .shop-sub { font-size: 12px; color: var(--ink-muted); }
+    .shop-qty { font-weight: 700; font-size: 14.5px; white-space: nowrap; }
+
+    /* =====================================================================
+     * 8. ТЕХНОЛОГИЯ И КУХОННЫЕ ТАЙМЕРЫ
+     * ===================================================================== */
+    .stage-card {
+      background-color: var(--bg-card);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stage-card.highlight-boil {
+      border-color: var(--accent);
+    }
+
+    .stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-title { font-size: 17px; font-weight: 700; }
+
+    .boil-switch {
+      display: inline-flex;
+      border: 1.5px solid var(--rule-line);
+      border-radius: 5px;
+      background-color: var(--bg-paper);
+      padding: 2px;
+      gap: 4px;
+    }
+
+    .boil-btn {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .boil-btn.active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .timer-box {
+      background-color: var(--bg-paper);
+      border: 1.5px solid var(--rule-line);
+      border-radius: 6px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .timer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .timer-clock {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .timer-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .t-btn {
+      padding: 8px 14px;
+      border-radius: 5px;
+      border: 1.5px solid var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .t-btn.start { background-color: var(--olive-ok); border-color: var(--olive-ok); color: #FFFFFF; }
+    .t-btn.start.boil { background-color: var(--accent); border-color: var(--accent); }
+    .t-btn.pause { background-color: var(--stamp-blue); border-color: var(--stamp-blue); color: #FFFFFF; }
+    .t-btn.reset { background-color: var(--bg-card); border-color: var(--rule-line); color: var(--ink); }
+
+    .timer-bar-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--bg-card-alt);
+      border: 1px solid var(--rule-line);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      background-color: var(--olive-ok);
+      transition: width 0.3s linear;
+    }
+
+    .timer-bar-fill.boil { background-color: var(--accent); }
+
+    .hidden { display: none !important; }
+
+    @keyframes alarmPulse {
+      0%, 100% { background-color: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+      50% { background-color: var(--bg-card); color: var(--accent); border-color: var(--accent); }
+    }
+
+    .timer-ringing {
+      animation: alarmPulse 0.85s infinite;
+    }
+
+    /* =====================================================================
+     * 9. ЭКОНОМИКА И ЛИСТ БРАКЕРАЖА
+     * ===================================================================== */
+    .econ-body { padding: 18px; }
+
+    .econ-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .econ-results {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .econ-grid { grid-template-columns: repeat(2, 1fr); }
+      .econ-results { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .econ-grid, .econ-results { grid-template-columns: 1fr; }
+    }
+
+    .econ-field {
+      background-color: var(--bg-paper);
+      border: 1.5px solid var(--rule-line);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .econ-field.sell { border: 2px solid var(--stamp-blue); }
+
+    .econ-field label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .econ-field input {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      background-color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .qc-list {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .qc-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      background-color: var(--bg-paper);
+      border: 1.5px solid var(--rule-line);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .qc-row:hover { background-color: var(--bg-card-alt); }
+
+    .qc-cb {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--olive-ok);
+      flex-shrink: 0;
+    }
+
+    .ttk-footer {
+      background-color: var(--bg-card-alt);
+      border-top: 2px solid var(--ink);
+      padding: 14px 24px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--ink);
+      color: var(--bg-card);
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      z-index: 999;
+    }
+
+    /* =====================================================================
+     * 10. ЧИСТАЯ ПЕЧАТЬ ОФИЦИАЛЬНОГО БЛАНКА НА ЛИСТ А4 (@media print)
+     * ===================================================================== */
+    .print-signatures {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .page-wrapper {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .ttk-sheet {
+        box-shadow: none !important;
+        border: 2px solid #000000 !important;
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-signatures {
+        display: block !important;
+        margin-top: 20px;
+        padding-top: 14px;
+        border-top: 2px solid #000000;
+        font-size: 12px;
+      }
+      .sign-row {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <div class="ttk-sheet">
+
+      <!-- ================================================================= -->
+      <!-- 1. ШАПКА БЛАНКА С ВИНТАЖНЫМ ШТАМПОМ-ЛОГОТИПОМ «ДЮШИНЫ РЕЦЕПТЫ»    -->
+      <!-- ================================================================= -->
+      <header class="ttk-header">
+        <div class="brand-cluster">
+          <!-- Детализированный векторный круглый штамп «ДЮШИНЫ РЕЦЕПТЫ» -->
+          <svg class="brand-emblem" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Логотип канала Дюшины рецепты">
+            <defs>
+              <path id="topArcEmblem" d="M 38,122 A 82,82 0 1,1 202,122" />
+              <path id="bottomRibbonEmblem" d="M 52,176 A 76,76 0 0,0 188,176" />
+            </defs>
+
+            <!-- Зубчатый терракотовый круг и внутренние золотые кольца -->
+            <circle cx="120" cy="120" r="115" fill="#F4EFE6" stroke="#9E3B24" stroke-width="3" />
+            <circle cx="120" cy="120" r="108" fill="none" stroke="#9E3B24" stroke-width="5" stroke-dasharray="3.5 3.5" />
+            <circle cx="120" cy="120" r="101" fill="none" stroke="#9E3B24" stroke-width="2" />
+            <circle cx="120" cy="120" r="95" fill="none" stroke="#C8963E" stroke-width="1.8" />
+            <circle cx="120" cy="120" r="64" fill="#FAF7F0" stroke="#9E3B24" stroke-width="1.8" />
+
+            <!-- Декоративные элементы по бокам кольца -->
+            <g stroke="#C8963E" stroke-width="1.6" fill="#C8963E">
+              <circle cx="34" cy="120" r="2.8" fill="#9E3B24" stroke="none" />
+              <path d="M34 111 L30 105 M34 111 L38 105 M34 129 L30 135 M34 129 L38 135" fill="none" />
+              <circle cx="206" cy="120" r="2.8" fill="#9E3B24" stroke="none" />
+              <path d="M206 111 L202 105 M206 111 L210 105 M206 129 L202 135 M206 129 L210 135" fill="none" />
+            </g>
+
+            <!-- Надпись по верхней дуге «ДЮШИНЫ» -->
+            <text fill="#1F1C18" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="23" letter-spacing="3.2">
+              <textPath href="#topArcEmblem" startOffset="50%" text-anchor="middle">ДЮШИНЫ</textPath>
+            </text>
+
+            <!-- Лавровые веточки -->
+            <g stroke="#1F1C18" stroke-width="1.4" stroke-linejoin="round">
+              <path d="M98 110 C84 95, 76 82, 72 72" fill="none" stroke="#5A5347" stroke-width="1.8" />
+              <path d="M88 100 C76 98, 69 91, 68 85 C75 86, 83 91, 88 100 Z" fill="#C8963E" />
+              <path d="M80 88 C70 83, 66 75, 67 69 C73 72, 79 79, 80 88 Z" fill="#C8963E" />
+              <path d="M92 94 C93 83, 89 75, 84 71 C83 78, 86 87, 92 94 Z" fill="#B68432" />
+
+              <path d="M126 144 C144 152, 160 156, 174 154" fill="none" stroke="#5A5347" stroke-width="1.8" />
+              <path d="M138 148 C146 156, 155 159, 162 158 C156 152, 147 148, 138 148 Z" fill="#C8963E" />
+              <path d="M150 151 C159 157, 168 158, 175 155 C168 150, 159 149, 150 151 Z" fill="#B68432" />
+              <path d="M145 147 C151 140, 160 137, 167 138 C161 144, 153 147, 145 147 Z" fill="#C8963E" />
+            </g>
+
+            <!-- Деревянная скалка по диагонали -->
+            <g transform="rotate(-32 120 122)">
+              <rect x="44" y="116" width="16" height="12" rx="5" fill="#C8963E" stroke="#1F1C18" stroke-width="2" />
+              <rect x="60" y="118" width="6" height="8" fill="#A67628" stroke="#1F1C18" stroke-width="1.8" />
+              <rect x="66" y="111" width="108" height="22" rx="4" fill="#D4A350" stroke="#1F1C18" stroke-width="2.2" />
+              <line x1="74" y1="116" x2="164" y2="116" stroke="#8C601D" stroke-width="1.2" />
+              <line x1="80" y1="127" x2="168" y2="127" stroke="#8C601D" stroke-width="1.2" />
+              <rect x="174" y="118" width="6" height="8" fill="#A67628" stroke="#1F1C18" stroke-width="1.8" />
+              <rect x="180" y="116" width="16" height="12" rx="5" fill="#C8963E" stroke="#1F1C18" stroke-width="2" />
+            </g>
+
+            <!-- Пельмень / хинкали ручной лепки в центре -->
+            <g>
+              <ellipse cx="120" cy="147" rx="34" ry="6" fill="rgba(31, 28, 24, 0.16)" />
+              <path d="M 108 92
+                       C 109 87, 131 87, 132 92
+                       C 132 97, 135 103, 144 111
+                       C 157 122, 161 134, 152 141
+                       C 143 148, 97 148, 88 141
+                       C 79 134, 83 122, 96 111
+                       C 105 103, 108 97, 108 92 Z"
+                    fill="#F8F1E1" stroke="#1F1C18" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M 111 91 Q 120 94 129 91" fill="none" stroke="#1F1C18" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M 113 96 C 107 107, 98 118, 94 132" fill="none" stroke="#5A5347" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M 117 97 C 114 110, 110 122, 109 137" fill="none" stroke="#5A5347" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M 120 97 L 120 139" fill="none" stroke="#5A5347" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M 123 97 C 126 110, 130 122, 131 137" fill="none" stroke="#5A5347" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M 127 96 C 133 107, 142 118, 146 132" fill="none" stroke="#5A5347" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M 90 136 Q 105 144 120 143 Q 135 144 150 136" fill="none" stroke="#9E3B24" stroke-width="1.5" stroke-dasharray="3 2" />
+            </g>
+
+            <!-- Нижняя лента с надписью «РЕЦЕПТЫ» -->
+            <g>
+              <path d="M 42 164 L 58 171 L 52 186 L 36 179 L 43 172 Z" fill="#EFE7D6" stroke="#9E3B24" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M 198 164 L 182 171 L 188 186 L 204 179 L 197 172 Z" fill="#EFE7D6" stroke="#9E3B24" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M 52 162 A 76 76 0 0 0 188 162 L 183 184 A 92 92 0 0 1 57 184 Z"
+                    fill="#FAF7F0" stroke="#9E3B24" stroke-width="2.2" stroke-linejoin="round" />
+              <text fill="#1F1C18" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="17.5" letter-spacing="2.2">
+                <textPath href="#bottomRibbonEmblem" startOffset="50%" text-anchor="middle">РЕЦЕПТЫ</textPath>
+              </text>
+            </g>
+          </svg>
+
+          <!-- Заголовок бланка -->
+          <div>
+            <div class="header-meta mono">
+              <span class="badge-channel">ДЮШИНЫ РЕЦЕПТЫ</span>
+              <span id="tgModeBadge" class="badge-tg hidden">TELEGRAM MINI APP</span>
+              <span>•</span>
+              <span id="hdrStdRef">Сборник рецептур СССР 1982 г.</span>
+            </div>
+            <h1 class="ttk-title serif">ТЕХНИКО-ТЕХНОЛОГИЧЕСКАЯ КАРТА</h1>
+            <p id="hdrDishTitle" class="ttk-subtitle serif">
+              Пельмени из говядины и свинины • Рецептура № 1069 «Классические»
+            </p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="stamp-red mono">
+            <div class="s-top">УТВЕРЖДАЮ</div>
+            <div id="stampStdMid" class="s-mid">ГОСТ / ОСТ • 1982</div>
+            <div id="stampStdBot" class="s-bot">ТТК № 1069 • 12,5 г/шт.</div>
+          </div>
+
+          <button type="button" id="printA4Btn" class="btn-action no-print mono">
+            🖨 Печать бланка А4
+          </button>
+        </div>
+      </header>
+
+      <!-- ================================================================= -->
+      <!-- 2. КРУПНЫЙ 2-КНОПОЧНЫЙ ПЕРЕКЛЮЧАТЕЛЬ БЛЮД (БЕЗ ПРОКРУТКИ)          -->
+      <!-- ================================================================= -->
+      <section class="dish-switcher-bar no-print" aria-label="Выбор блюда">
+        <div class="dish-grid">
+          <button type="button" data-dish="pelmeni" class="dish-btn active">
+            <div class="dish-btn-left">
+              <span class="dish-icon">🥟</span>
+              <div>
+                <div class="dish-title serif">Пельмени (СССР № 1069 / 1068)</div>
+                <div class="dish-sub mono">Сборник рецептур 1982 г. • 12,5 г/шт.</div>
+              </div>
+            </div>
+            <span class="dish-pill mono">Блюдо 1</span>
+          </button>
+
+          <button type="button" data-dish="khinkali" class="dish-btn">
+            <div class="dish-btn-left">
+              <span class="dish-icon">🫓</span>
+              <div>
+                <div class="dish-title serif">Хинкали (Калакури / Мтиулури)</div>
+                <div class="dish-sub mono">Грузинские стандарты • 90 г/шт.</div>
+              </div>
+            </div>
+            <span class="dish-pill mono">Блюдо 2</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 3. ПАНЕЛЬ НАСТРОЙКИ РЕЦЕПТУРЫ, 3 РЕЖИМОВ И РАЗДЕЛКИ МЯСА          -->
+      <!-- ================================================================= -->
+      <section class="calc-controls no-print">
+
+        <!-- 1. Выбор варианта внутри блюда -->
+        <div>
+          <span class="section-label mono">1. Выберите вариант рецептуры</span>
+          <div id="variantsContainer" class="grid-2">
+            <!-- Генерируется JS -->
+          </div>
+        </div>
+
+        <!-- 2. Способ пересчёта (3 режима) + 3. Разделка мяса -->
+        <div class="grid-2">
+          <div class="input-box-panel">
+            <span class="section-label mono" style="margin-bottom:0;">2. Способ пересчёта закладки</span>
+            <div class="mode-switch-row">
+              <button type="button" data-mode="batch" class="mode-btn active">От веса п/ф (г)</button>
+              <button type="button" data-mode="meat" class="mode-btn">От мяса на руках (г)</button>
+              <button type="button" data-mode="pieces" class="mode-btn">От количества штук</button>
+            </div>
+
+            <div class="qty-row">
+              <label id="qtyLabel" for="qtyInput" style="font-weight: 700; font-size: 13.5px;">
+                Желаемый вес полуфабриката:
+              </label>
+              <div class="qty-controls">
+                <button type="button" id="minusBtn" class="btn-step mono">−</button>
+                <input type="number" id="qtyInput" class="qty-input mono" value="1000" min="1" step="50" />
+                <button type="button" id="plusBtn" class="btn-step mono">+</button>
+                <span id="qtyUnit" class="mono" style="font-weight:700; color: var(--ink-muted); width: 26px;">г</span>
+              </div>
+            </div>
+
+            <div id="presetsWrap" class="presets-row"></div>
+          </div>
+
+          <div class="input-box-panel">
+            <span class="section-label mono" style="margin-bottom:0;">3. Тип разделки мяса (расчёт Брутто)</span>
+            <div id="cutsContainer" style="display:flex; flex-direction:column; gap:8px;">
+              <!-- Генерируется JS -->
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 4. РОВНАЯ 4-КОЛОНОЧНАЯ СЕТКА ВКЛАДОК БЕЗ ГОРИЗОНТАЛЬНОГО СКРОЛЛА  -->
+      <!-- ================================================================= -->
+      <nav class="nav-bar no-print" aria-label="Разделы технологической карты">
+        <div class="nav-grid">
+          <button type="button" data-tab="ingredients" class="nav-btn active">1. Закладка</button>
+          <button type="button" data-tab="shopping" class="nav-btn">2. Закупка <span id="shopBadge" class="nav-badge mono">0/0</span></button>
+          <button type="button" data-tab="technology" class="nav-btn">3. Технология</button>
+          <button type="button" data-tab="economics" class="nav-btn">4. Экономика и ТТК</button>
+        </div>
+      </nav>
+
+      <!-- ================================================================= -->
+      <!-- 5. СОДЕРЖИМОЕ ЧЕТЫРЁХ ВКЛАДОК                                     -->
+      <!-- ================================================================= -->
+      <main class="main-body">
+
+        <!-- =============================================================== -->
+        <!-- ВКЛАДКА 1: ЗАКЛАДКА (СВОДНЫЕ КАРТОЧКИ + ТАБЛИЦА СЫРЬЯ)          -->
+        <!-- =============================================================== -->
+        <section id="tab-ingredients" class="tab-panel" style="display:flex; flex-direction:column; gap:20px;">
+
+          <!-- 3 сводные карточки -->
+          <div class="grid-3">
+            <div class="kpi-card kpi-main">
+              <div class="kpi-title mono">Выход полуфабриката</div>
+              <div id="kpiRawWeight" class="kpi-val c-accent mono">1 000 г</div>
+              <div id="kpiRawSub" class="kpi-sub mono">Фарш 560 г + Тесто 420 г + Смазка 20 г</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-title mono">Количество штук</div>
+              <div id="kpiPiecesCount" class="kpi-val mono">80 шт.</div>
+              <div id="kpiPiecesSub" class="kpi-sub mono">Масса 1 шт.: 12,5 г (ГОСТ)</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-title mono">Выход готовых порций</div>
+              <div id="kpiPortionsCount" class="kpi-val c-olive mono">6,3 порц.</div>
+              <div id="kpiPortionsSub" class="kpi-sub mono">По 200 г готовых (160 г сырых, привар +25%)</div>
+            </div>
+          </div>
+
+          <!-- Таблица закладки сырья -->
+          <div class="doc-card">
+            <div class="doc-card-head">
+              <div>
+                <h2 id="tableMainTitle" class="doc-card-title serif">Сводная таблица закладки сырья</h2>
+                <p id="tableMainSub" class="doc-card-sub">Расчёт веса Брутто для закупки и веса Нетто для замеса</p>
+              </div>
+              <span id="tableRatioTag" class="tag-box accent mono">56% фарш / 42% тесто</span>
+            </div>
+
+            <table class="ttk-table">
+              <thead>
+                <tr>
+                  <th>Ингредиент</th>
+                  <th class="num">Брутто (г)</th>
+                  <th class="num">Нетто (г)</th>
+                  <th>Примечание технолога</th>
+                </tr>
+              </thead>
+              <tbody id="ingredientsTableBody">
+                <!-- Генерируется JS -->
+              </tbody>
+            </table>
+
+            <div id="tableFootnote" class="note-strip">
+              <!-- Генерируется JS -->
+            </div>
+          </div>
+
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ВКЛАДКА 2: ЗАКУПКА (С LOCALSTORAGE ОТДЕЛЬНО ПО КАЖДОМУ БЛЮДУ)     -->
+        <!-- =============================================================== -->
+        <section id="tab-shopping" class="tab-panel hidden">
+          <div class="doc-card">
+            <div class="shop-toolbar">
+              <div>
+                <h2 class="doc-card-title serif">Ведомость закупки сырья (вес Брутто)</h2>
+                <p id="shopSub" class="doc-card-sub mono">Партия 1 000 г</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" id="copyShopBtn" class="btn-action primary mono">📋 Скопировать список</button>
+                <button type="button" id="resetShopBtn" class="btn-action mono">↺ Сбросить отметки</button>
+              </div>
+            </div>
+
+            <div class="progress-wrap">
+              <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;" class="mono">
+                <span>Отмечено в корзине:</span>
+                <span id="shopProgText" style="color: var(--olive-ok);">0 из 0 (0%)</span>
+              </div>
+              <div class="progress-track">
+                <div id="shopProgBar" class="progress-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div id="shopItemsContainer">
+              <!-- Генерируется JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ВКЛАДКА 3: ТЕХНОЛОГИЯ И КУХОННЫЕ ТАЙМЕРЫ                        -->
+        <!-- =============================================================== -->
+        <section id="tab-technology" class="tab-panel hidden" style="display:flex; flex-direction:column; gap:16px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; background:var(--bg-card); border:1.5px solid var(--rule-line); border-radius:6px; padding:14px 18px;">
+            <div>
+              <h2 id="techHeaderTitle" class="doc-card-title serif">Пошаговая технология приготовления</h2>
+              <p class="doc-card-sub">Встроенные кухонные таймеры с прогресс-баром и звуковым сигналом (Web Audio API)</p>
+            </div>
+            <button type="button" id="testSoundBtn" class="btn-action mono">🔔 Проверить звук таймера</button>
+          </div>
+
+          <div id="techStagesContainer" style="display:flex; flex-direction:column; gap:16px;">
+            <!-- Генерируется JS для выбранного блюда -->
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ВКЛАДКА 4: ЭКОНОМИКА И ТТК (ФУДКОСТ + БРАКЕРАЖ + ПЕЧАТЬ А4)    -->
+        <!-- =============================================================== -->
+        <section id="tab-economics" class="tab-panel hidden" style="display:flex; flex-direction:column; gap:20px;">
+
+          <!-- Калькулятор фудкоста -->
+          <div class="doc-card">
+            <div class="doc-card-head">
+              <div>
+                <h2 class="doc-card-title serif">Калькулятор себестоимости (фудкоста) и маржи</h2>
+                <p class="doc-card-sub">Расчёт ведётся по весу Брутто закупаемого сырья для текущей партии</p>
+              </div>
+              <span class="tag-box mono">Цены в ₽/кг</span>
+            </div>
+
+            <div class="econ-body">
+              <div class="econ-grid">
+                <div class="econ-field">
+                  <label id="lblPriceMeat1" for="priceMeat1" class="mono">Говядина (₽/кг)</label>
+                  <input type="number" id="priceMeat1" class="mono" value="680" min="0" step="10" />
+                </div>
+                <div class="econ-field">
+                  <label id="lblPriceMeat2" for="priceMeat2" class="mono">Свинина (₽/кг)</label>
+                  <input type="number" id="priceMeat2" class="mono" value="420" min="0" step="10" />
+                </div>
+                <div class="econ-field">
+                  <label for="priceFlour" class="mono">Мука пшеничная в/с (₽/кг)</label>
+                  <input type="number" id="priceFlour" class="mono" value="60" min="0" step="5" />
+                </div>
+                <div class="econ-field">
+                  <label for="priceSpices" class="mono">Лук, зелень, яйцо, специи (₽/кг п/ф)</label>
+                  <input type="number" id="priceSpices" class="mono" value="40" min="0" step="5" />
+                </div>
+                <div class="econ-field">
+                  <label for="pricePackEnergy" class="mono">Упаковка и энергия (₽/кг п/ф)</label>
+                  <input type="number" id="pricePackEnergy" class="mono" value="25" min="0" step="5" />
+                </div>
+                <div class="econ-field sell">
+                  <label for="priceRetail" class="mono" style="color: var(--stamp-blue); font-weight:700;">Розничная цена (₽/кг п/ф)</label>
+                  <input type="number" id="priceRetail" class="mono" value="650" min="0" step="10" style="border-color: var(--stamp-blue);" />
+                </div>
+              </div>
+
+              <div class="econ-results">
+                <div class="kpi-card">
+                  <div class="kpi-title mono">Себест. 1 кг п/ф</div>
+                  <div id="ecoCostKg" class="kpi-val c-accent mono">0,00 ₽</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-title mono">Себест. 1 порции</div>
+                  <div id="ecoCostPortion" class="kpi-val mono">0,00 ₽</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-title mono">Себест. всей партии</div>
+                  <div id="ecoCostBatch" class="kpi-val mono">0,00 ₽</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-title mono">Процент фудкоста</div>
+                  <div id="ecoFoodcost" class="kpi-val c-blue mono">0,0%</div>
+                </div>
+                <div class="kpi-card" style="border: 2px solid var(--olive-ok);">
+                  <div class="kpi-title mono" style="color: var(--olive-ok); font-weight:700;">Маржа с 1 кг</div>
+                  <div id="ecoMarginKg" class="kpi-val c-olive mono">+0,00 ₽</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Лист бракеража -->
+          <div class="doc-card">
+            <div class="doc-card-head">
+              <div>
+                <h2 class="doc-card-title serif">Лист контроля качества (Бракераж по стандарту)</h2>
+                <p class="doc-card-sub">Проверка органолептических показателей перед отпуском</p>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <div id="qcStamp" class="stamp-blue mono">
+                  <div style="font-size:10px; font-weight:700; text-transform:uppercase;">Заключение комиссии</div>
+                  <div id="qcStampText" style="font-size:12px; font-weight:700; margin-top:2px;">Отмечено: 0 из 4</div>
+                </div>
+                <button type="button" id="printA4BtnBottom" class="btn-action no-print mono">
+                  🖨 Печать бланка А4
+                </button>
+              </div>
+            </div>
+
+            <div id="qcListContainer" class="qc-list">
+              <!-- Генерируется JS под текущее блюдо -->
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Подписи для печати официального бланка на А4 -->
+        <div class="print-signatures mono">
+          <div id="printSummaryLine" style="font-weight: 700;"></div>
+          <div class="sign-row">
+            <span>Технолог / автор рецептуры (Дюшины рецепты): _____________________</span>
+            <span>Заведующий производством: _____________________</span>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- ================================================================= -->
+      <!-- 6. НИЖНИЙ КОЛОНТИТУЛ БЛАНКА                                       -->
+      <!-- ================================================================= -->
+      <footer class="ttk-footer mono">
+        <span>Дюшины рецепты • Интерактивный сборник технико-технологических карт</span>
+        <span id="footerStdInfo">Сборник рецептур СССР 1982 • ТТК № 1069 / 1068</span>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление (без alert) -->
+  <div id="toastBox" class="toast mono hidden">Готово</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+       * 1. ИНИЦИАЛИЗАЦИЯ TELEGRAM MINI APP SDK
+       * ===================================================================== */
+      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+          document.getElementById('tgModeBadge').classList.remove('hidden');
+        } catch (e) {}
+      }
+
+      /* =====================================================================
+       * 2. БАЗА ДАННЫХ РЕЦЕПТУР (ПЕЛЬМЕНИ СССР И ХИНКАЛИ)
+       * ===================================================================== */
+      const DISH_DATA = {
+        pelmeni: {
+          id: 'pelmeni',
+          title: 'Пельмени из говядины и свинины (полуфабрикат)',
+          stdRef: 'Сборник рецептур СССР 1982 г.',
+          stampMid: 'ГОСТ / ОСТ • 1982',
+          stampBot: 'ТТК № 1069 • 12,5 г/шт.',
+          footerInfo: 'Сборник рецептур СССР 1982 • Рецептуры № 1066, № 1068, № 1069',
+          pieceWeight: 12.5,
+          portionRawWeight: 160,
+          portionCookedWeight: 200,
+          portionDesc: 'По 200 г готовых (160 г сырых, привар +25%)',
+          defaultVariant: '1069',
+          cuts: {
+            boneless: {
+              label: 'Бескостная мякоть (отходы ~4%)',
+              shortLabel: 'бескостная мякоть',
+              meat1Waste: 0.04,
+              meat2Waste: 0.04
+            },
+            bonein: {
+              label: 'Отруб на кости по Сборнику СССР (говядина 26,4%, свинина 14,8%)',
+              shortLabel: 'на кости (СССР)',
+              meat1Waste: 0.264,
+              meat2Waste: 0.148
+            }
+          },
+          variants: {
+            '1069': {
+              id: '1069',
+              name: 'Рецептура № 1069 «Классические»',
+              badge: '56% / 42%',
+              desc: '56% фарша, 42% теста, 2% яйцо на смазку краёв • 12,5 г/шт.',
+              ratioTag: '56% фарш / 42% тесто / 2% смазка',
+              farceOut: 560,
+              doughOut: 420,
+              glueOut: 20,
+              meat1Name: 'Говядина (котлетное мясо)',
+              meat2Name: 'Свинина (котлетное мясо)',
+              meat1Net: 200,
+              meat2Net: 230,
+              flourNet: 294,
+              flourDust: 18,
+              doughWater: 109,
+              doughEgg: 25,
+              doughSalt: 6,
+              eggGlue: 20,
+              farceItems: [
+                { id: 'onion', name: 'Лук репчатый свежий', net: 42, waste: 0.16, note: 'Измельчить с мясом (отходы шелухи 16%)' },
+                { id: 'fwater', name: 'Вода питьевая ледяная (в фарш)', net: 90, waste: 0, note: 'Вбивать постепенно для сочного бульона' },
+                { id: 'fsalt', name: 'Соль поваренная (в фарш)', net: 9, waste: 0, note: 'В замес мясного фарша' },
+                { id: 'sugar', name: 'Сахар-песок', net: 0.5, waste: 0, note: 'Усилитель мясного вкуса по Сборнику 1982' },
+                { id: 'pepper', name: 'Перец чёрный молотый', net: 0.2, waste: 0, note: 'Ароматика по ГОСТ' }
+              ],
+              footnote: '★ Примечание Сборника 1982: Мука 294 г включает ~18 г на подпыл стола. Сахар-песок (0,5 г) не даёт сладости, а усиливает мясной вкус и смягчает остроту лука. Потери при измельчении и вымешивании фарша составляют ~2%.'
+            },
+            '1068': {
+              id: '1068',
+              name: 'Рецептура № 1068 «Московские»',
+              badge: '64% / 34%',
+              desc: '64% фарша, 34% тонкого теста, 2% яйцо на смазку • 12,5 г/шт.',
+              ratioTag: '64% фарш / 34% тесто / 2% смазка',
+              farceOut: 640,
+              doughOut: 340,
+              glueOut: 20,
+              meat1Name: 'Говядина (котлетное мясо)',
+              meat2Name: 'Свинина (котлетное мясо)',
+              meat1Net: 230,
+              meat2Net: 264,
+              flourNet: 238,
+              flourDust: 15,
+              doughWater: 88,
+              doughEgg: 20,
+              doughSalt: 5,
+              eggGlue: 20,
+              farceItems: [
+                { id: 'onion', name: 'Лук репчатый свежий', net: 48, waste: 0.16, note: 'Измельчить с мясом (отходы шелухи 16%)' },
+                { id: 'fwater', name: 'Вода питьевая ледяная (в фарш)', net: 100, waste: 0, note: 'Повышенная сочность начинки' },
+                { id: 'fsalt', name: 'Соль поваренная (в фарш)', net: 9, waste: 0, note: 'В замес мясного фарша' },
+                { id: 'sugar', name: 'Сахар-песок', net: 1.0, waste: 0, note: 'Усилитель мясного вкуса по Сборнику 1982' },
+                { id: 'pepper', name: 'Перец чёрный молотый', net: 0.5, waste: 0, note: 'Ароматика по ГОСТ' }
+              ],
+              footnote: '★ Примечание Сборника 1982: Ресторанная рецептура «Московские» с увеличенной до 64% долей мясного фарша. Мука 238 г включает ~15 г на подпыл стола.'
+            }
+          },
+          qcItems: [
+            '<strong>1. Внешний вид полуфабриката:</strong> форма полукруглая с соединёнными концами («ушко»), края плотно заделаны, фарш не выступает, поверхность сухая, без слипания и трещин.',
+            '<strong>2. Целостность после варки:</strong> тестовая оболочка мягкая, эластичная, без разрывов и вывалившегося фарша; привар соответствует нормативу (+25%).',
+            '<strong>3. Сочность начинки:</strong> фарш сочный, однородный, при раскусывании выделяется прозрачный мясной бульон.',
+            '<strong>4. Вкус и запах:</strong> чистый вкус варёного мяса с умеренным ароматом репчатого лука и чёрного перца, без постороннего привкуса.'
+          ]
+        },
+
+        khinkali: {
+          id: 'khinkali',
+          title: 'Хинкали (грузинские стандарты, полуфабрикат)',
+          stdRef: 'ТТК Общепита • Грузинская кухня',
+          stampMid: 'ТТК № 412 • ОБЩЕПИТ',
+          stampBot: 'Масса 1 шт.: 90 г (п/ф)',
+          footerInfo: 'Дюшины рецепты • Стандарты «Калакури» и «Мтиулури» • 90 г/шт.',
+          pieceWeight: 90,
+          portionRawWeight: 270, // 3 шт. по 90 г
+          portionCookedWeight: 295,
+          portionDesc: 'По 3 шт. (270 г п/ф → ~295 г готовых)',
+          defaultVariant: 'kalakuri',
+          cuts: {
+            boneless: {
+              label: 'Бескостная мякоть (~4% на зачистку плёнок)',
+              shortLabel: 'бескостная мякоть',
+              meat1Waste: 0.04,
+              meat2Waste: 0.04
+            },
+            bonein: {
+              label: 'Мясо на кости (~20% отходов при обвалке)',
+              shortLabel: 'на кости (~20%)',
+              meat1Waste: 0.20,
+              meat2Waste: 0.20
+            }
+          },
+          variants: {
+            kalakuri: {
+              id: 'kalakuri',
+              name: '«Калакури» (городские, с зеленью)',
+              badge: '50 г / 40 г',
+              desc: 'Говядина + свинина, лук, свежая кинза и петрушка, зира, ледяная вода • 90 г/шт.',
+              ratioTag: '55,6% фарш (50 г) / 44,4% тесто (40 г)',
+              farceOut: 556,
+              doughOut: 444,
+              glueOut: 0,
+              meat1Name: 'Говядина котлетная',
+              meat2Name: 'Свинина полужирная',
+              meat1Net: 250,
+              meat2Net: 165,
+              flourNet: 310,
+              flourDust: 16,
+              doughWater: 125,
+              doughEgg: 0,
+              doughSalt: 6,
+              eggGlue: 0,
+              farceItems: [
+                { id: 'onion', name: 'Лук репчатый свежий', net: 55, waste: 0.16, note: 'Мелко нарубить или пропустить через мясорубку' },
+                { id: 'greens', name: 'Зелень кинзы и петрушки свежая', net: 25, waste: 0.25, note: 'Мелко порубить ножом (отходы стеблей 25%)' },
+                { id: 'fwater', name: 'Вода питьевая ледяная (в фарш)', net: 140, waste: 0, note: 'Вбивать частями до полного впитывания для бульона' },
+                { id: 'fsalt', name: 'Соль поваренная (в фарш)', net: 9, waste: 0, note: 'В замес мясного фарша' },
+                { id: 'pepper', name: 'Перец чёрный молотый', net: 1.2, waste: 0, note: 'Свежемолотый' },
+                { id: 'chili', name: 'Перец красный острый молотый', net: 0.5, waste: 0, note: 'Острота по вкусу' },
+                { id: 'zira', name: 'Зира (кумин) молотая', net: 0.8, waste: 0, note: 'Растереть перед добавлением' }
+              ],
+              footnote: '★ Технология «Калакури»: Крутое пресное тесто замешивается строго без яиц (мука 310 г включает ~16 г на подпыл). На 1 хинкали массой 90 г идёт 40 г теста и 50 г сочного фарша с зеленью и ледяной водой.'
+            },
+            mtiuluri: {
+              id: 'mtiuluri',
+              name: '«Мтиулури» (горские, без зелени)',
+              badge: '50 г / 40 г',
+              desc: 'Говядина/баранина + свинина, лук, зира, чёрный и красный перец, строго без зелени • 90 г/шт.',
+              ratioTag: '55,6% фарш (50 г) / 44,4% тесто (40 г)',
+              farceOut: 556,
+              doughOut: 444,
+              glueOut: 0,
+              meat1Name: 'Говядина / баранина котлетная',
+              meat2Name: 'Свинина полужирная',
+              meat1Net: 280,
+              meat2Net: 155,
+              flourNet: 310,
+              flourDust: 16,
+              doughWater: 125,
+              doughEgg: 0,
+              doughSalt: 6,
+              eggGlue: 0,
+              farceItems: [
+                { id: 'onion', name: 'Лук репчатый свежий', net: 50, waste: 0.16, note: 'Горская классика — строго без зелени и чеснока' },
+                { id: 'fwater', name: 'Вода питьевая ледяная (в фарш)', net: 145, waste: 0, note: 'Вбивать частями для обильного прозрачного бульона' },
+                { id: 'fsalt', name: 'Соль поваренная (в фарш)', net: 9.5, waste: 0, note: 'В замес мясного фарша' },
+                { id: 'pepper', name: 'Перец чёрный молотый', net: 1.5, waste: 0, note: 'Свежемолотый' },
+                { id: 'chili', name: 'Перец красный острый молотый', net: 0.7, waste: 0, note: 'Пряная острота горской начинки' },
+                { id: 'zira', name: 'Зира (кумин) молотая', net: 1.2, waste: 0, note: 'Ключевая пряность рецепта Мтиулури' }
+              ],
+              footnote: '★ Технология «Мтиулури»: Классический горский рецепт готовится без зелени, акцент делается на чистом вкусе мяса, зире и ледяной воде. Мука 310 г включает ~16 г на подпыл стола.'
+            }
+          },
+          qcItems: [
+            '<strong>1. Целостность защипа и ножки:</strong> на мешочке сформировано 18–22 чётких складки, срез кучмы ровный, при варке защип не расходится.',
+            '<strong>2. Наличие прозрачного бульона внутри:</strong> при надкусывании из изделия вытекает ароматный мясной бульон, начинка сочная.',
+            '<strong>3. Эластичность тестовой оболочки:</strong> тесто гладкое, плотное, упругое, без разрывов и непромесов.',
+            '<strong>4. Температура подачи ≥ 65 °С:</strong> изделия поданы горячими сразу после варки с свежемолотым чёрным перцем.'
+          ]
+        }
+      };
+
+      /* =====================================================================
+       * 3. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И ЧТЕНИЕ ПАРАМЕТРОВ URL / TELEGRAM START_PARAM
+       * ===================================================================== */
+      function loadShopChecks(dishId) {
+        try {
+          const raw = localStorage.getItem('dyusha_ttk_shop_' + dishId);
+          return raw ? (JSON.parse(raw) || {}) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveShopChecks(dishId, data) {
+        try {
+          localStorage.setItem('dyusha_ttk_shop_' + dishId, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      const state = {
+        dishId: 'pelmeni',
+        variantId: '1069',
+        cutType: 'boneless',
+        calcMode: 'batch', // 'batch' | 'meat' | 'pieces'
+        batchGrams: 1000,
+        meatNetGrams: 430,
+        piecesCount: 80,
+        activeTab: 'ingredients',
+        shopChecks: {
+          pelmeni: loadShopChecks('pelmeni'),
+          khinkali: loadShopChecks('khinkali')
+        },
+        prices: {
+          meat1: 680,
+          meat2: 420,
+          flour: 60,
+          spices: 40,
+          packEnergy: 25,
+          retail: 650
+        }
+      };
+
+      // Разбор параметров запуска из URL (?dish=..., #..., ?tgWebAppStartParam=..., ?variant=...) и Telegram SDK
+      function applyLaunchParams() {
+        const params = new URLSearchParams(window.location.search);
+        const hash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+        const tgStart = tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param
+          ? String(tg.initDataUnsafe.start_param).toLowerCase()
+          : '';
+        const urlStart = (params.get('tgWebAppStartParam') || '').toLowerCase();
+        const dishParam = (params.get('dish') || '').toLowerCase();
+        const variantParam = (params.get('variant') || '').toLowerCase();
+
+        const combined = [dishParam, hash, urlStart, tgStart].join(' ');
+
+        if (combined.includes('khinkali')) {
+          state.dishId = 'khinkali';
+          state.variantId = 'kalakuri';
+          state.meatNetGrams = 415;
+          state.piecesCount = 12;
+        } else if (combined.includes('pelmeni')) {
+          state.dishId = 'pelmeni';
+          state.variantId = '1069';
+          state.meatNetGrams = 430;
+          state.piecesCount = 80;
+        }
+
+        if (variantParam === '1068' || combined.includes('1068')) {
+          state.dishId = 'pelmeni';
+          state.variantId = '1068';
+        } else if (variantParam === '1069' || combined.includes('1069')) {
+          state.dishId = 'pelmeni';
+          state.variantId = '1069';
+        } else if (variantParam === 'mtiuluri' || combined.includes('mtiuluri')) {
+          state.dishId = 'khinkali';
+          state.variantId = 'mtiuluri';
+        } else if (variantParam === 'kalakuri' || combined.includes('kalakuri')) {
+          state.dishId = 'khinkali';
+          state.variantId = 'kalakuri';
+        }
+      }
+
+      /* =====================================================================
+       * 4. ФОРМАТИРОВАНИЕ И ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+       * ===================================================================== */
+      function fmtG(val) {
+        if (val === 0) return '0 г';
+        if (val < 10) {
+          return (Math.round(val * 10) / 10).toLocaleString('ru-RU', {
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 1
+          }) + ' г';
+        }
+        const rounded = Math.round(val * 10) / 10;
+        if (Number.isInteger(rounded)) {
+          return rounded.toLocaleString('ru-RU') + ' г';
+        }
+        return rounded.toLocaleString('ru-RU', {
+          minimumFractionDigits: 1,
+          maximumFractionDigits: 1
+        }) + ' г';
+      }
+
+      function fmtNum(val, digits = 1) {
+        const p = Math.pow(10, digits);
+        return (Math.round(val * p) / p).toLocaleString('ru-RU', {
+          maximumFractionDigits: digits
+        });
+      }
+
+      function fmtRub(val) {
+        return (Math.round(val * 100) / 100).toLocaleString('ru-RU', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }) + ' ₽';
+      }
+
+      function eggHint(grams) {
+        const c = grams / 45;
+        if (c < 0.35) return '≈ ¼–⅓ яйца';
+        if (c < 0.65) return '≈ ½ яйца';
+        if (c < 0.85) return '≈ ¾ яйца';
+        if (c < 1.15) return '≈ 1 яйцо';
+        if (c < 1.65) return '≈ 1,5 яйца';
+        return '≈ ' + fmtNum(c, 1) + ' шт.';
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const box = document.getElementById('toastBox');
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.add('hidden'), 2400);
+      }
+
+      function copyTextSafe(text, okMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(okMsg);
+        } catch (e) {
+          showToast('Не удалось скопировать');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* =====================================================================
+       * 5. ЯДРО МАТЕМАТИЧЕСКОГО РАСЧЁТА ПО ТТК
+       * ===================================================================== */
+      function computeBatch() {
+        const dish = DISH_DATA[state.dishId];
+        const variant = dish.variants[state.variantId];
+        const cut = dish.cuts[state.cutType];
+
+        const baseMeatNet = variant.meat1Net + variant.meat2Net;
+        let scale = 1;
+
+        if (state.calcMode === 'batch') {
+          const target = Math.max(50, Number(state.batchGrams) || 1000);
+          scale = target / 1000;
+        } else if (state.calcMode === 'meat') {
+          const meatIn = Math.max(20, Number(state.meatNetGrams) || baseMeatNet);
+          scale = meatIn / baseMeatNet;
+        } else {
+          const pcs = Math.max(1, Math.round(Number(state.piecesCount) || 1));
+          scale = (pcs * dish.pieceWeight) / 1000;
+        }
+
+        const rawBatch = 1000 * scale;
+        const piecesCount = rawBatch / dish.pieceWeight;
+        const portionsCount = rawBatch / dish.portionRawWeight;
+
+        const meat1Net = variant.meat1Net * scale;
+        const meat2Net = variant.meat2Net * scale;
+        const meat1Gross = meat1Net / (1 - cut.meat1Waste);
+        const meat2Gross = meat2Net / (1 - cut.meat2Waste);
+
+        const farceExtras = variant.farceItems.map(item => {
+          const net = item.net * scale;
+          const gross = item.waste > 0 ? net / (1 - item.waste) : net;
+          return {
+            id: item.id,
+            name: item.name,
+            net,
+            gross,
+            note: item.note
+          };
+        });
+
+        const flourNet = variant.flourNet * scale;
+        const flourDust = variant.flourDust * scale;
+        const flourMix = flourNet - flourDust;
+        const doughWater = variant.doughWater * scale;
+        const doughEgg = variant.doughEgg * scale;
+        const doughSalt = variant.doughSalt * scale;
+        const eggGlue = variant.eggGlue * scale;
+
+        const farceTotal = variant.farceOut * scale;
+        const doughTotal = variant.doughOut * scale;
+        const glueTotal = variant.glueOut * scale;
+
+        // Экономика (по весу Брутто)
+        const batchKg = rawBatch / 1000;
+        const costMeat =
+          (meat1Gross / 1000) * state.prices.meat1 +
+          (meat2Gross / 1000) * state.prices.meat2;
+        const costFlour = (flourNet / 1000) * state.prices.flour;
+        const totalCost = costMeat + costFlour + batchKg * (state.prices.spices + state.prices.packEnergy);
+
+        const costPerKg = batchKg > 0 ? totalCost / batchKg : 0;
+        const costPerPortion = costPerKg * (dish.portionRawWeight / 1000);
+        const retail = state.prices.retail;
+        const foodcostPct = retail > 0 ? (costPerKg / retail) * 100 : 0;
+        const marginPerKg = retail - costPerKg;
+
+        return {
+          dish,
+          variant,
+          cut,
+          scale,
+          rawBatch,
+          piecesCount,
+          portionsCount,
+          farceTotal,
+          doughTotal,
+          glueTotal,
+          meat1Net,
+          meat1Gross,
+          meat2Net,
+          meat2Gross,
+          farceExtras,
+          flourNet,
+          flourMix,
+          flourDust,
+          doughWater,
+          doughEgg,
+          doughSalt,
+          eggGlue,
+          econ: {
+            costPerKg,
+            costPerPortion,
+            totalCost,
+            foodcostPct,
+            marginPerKg
+          }
+        };
+      }
+
+      /* =====================================================================
+       * 6. ОТРИСОВКА ИНТЕРФЕЙСА И ВСЕХ ЧЕТЫРЁХ ВКЛАДОК
+       * ===================================================================== */
+      function renderSelectors() {
+        const dish = DISH_DATA[state.dishId];
+
+        // 2-кнопочный переключатель блюд
+        document.querySelectorAll('.dish-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-dish') === state.dishId);
+        });
+
+        // Варианты рецептур внутри блюда
+        const varWrap = document.getElementById('variantsContainer');
+        varWrap.innerHTML = Object.values(dish.variants).map(v => {
+          const isAct = v.id === state.variantId;
+          return `
+            <button type="button" data-variant="${v.id}" class="choice-card variant-btn ${isAct ? 'active-accent' : ''}">
+              <div class="choice-head">
+                <span class="serif">${v.name}</span>
+                <span class="pill ${isAct ? 'pill-accent' : 'pill-neutral'} mono">${v.badge}</span>
+              </div>
+              <div class="choice-desc">${v.desc}</div>
+            </button>
+          `;
+        }).join('');
+
+        varWrap.querySelectorAll('.variant-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.variantId = btn.getAttribute('data-variant');
+            renderAll();
+          });
+        });
+
+        // Разделка мяса
+        const cutWrap = document.getElementById('cutsContainer');
+        cutWrap.innerHTML = Object.entries(dish.cuts).map(([key, c]) => {
+          const isAct = key === state.cutType;
+          return `
+            <button type="button" data-cut="${key}" class="choice-card cut-btn ${isAct ? 'active-blue' : ''}" style="padding:10px 12px;">
+              <div class="choice-head" style="font-size:14px;">${c.label}</div>
+            </button>
+          `;
+        }).join('');
+
+        cutWrap.querySelectorAll('.cut-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.cutType = btn.getAttribute('data-cut');
+            renderAll();
+          });
+        });
+
+        // Пресеты
+        const presetsWrap = document.getElementById('presetsWrap');
+        let presets = [];
+        let activeVal = 0;
+
+        if (state.calcMode === 'batch') {
+          activeVal = Number(state.batchGrams);
+          presets = [
+            { label: '500 г', val: 500 },
+            { label: '1 000 г', val: 1000 },
+            { label: '2 000 г', val: 2000 },
+            { label: '3 000 г', val: 3000 }
+          ];
+        } else if (state.calcMode === 'meat') {
+          activeVal = Number(state.meatNetGrams);
+          const baseM = dish.variants[state.variantId].meat1Net + dish.variants[state.variantId].meat2Net;
+          presets = [
+            { label: `${baseM} г (1 кг п/ф)`, val: baseM },
+            { label: '1 000 г мяса', val: 1000 },
+            { label: '1 500 г мяса', val: 1500 },
+            { label: '2 000 г мяса', val: 2000 }
+          ];
+        } else {
+          activeVal = Number(state.piecesCount);
+          presets = state.dishId === 'pelmeni'
+            ? [
+                { label: '40 шт. (500 г)', val: 40 },
+                { label: '80 шт. (1 000 г)', val: 80 },
+                { label: '120 шт. (1 500 г)', val: 120 },
+                { label: '200 шт. (2 500 г)', val: 200 }
+              ]
+            : [
+                { label: '10 шт. (900 г)', val: 10 },
+                { label: '15 шт. (1 350 г)', val: 15 },
+                { label: '30 шт. (2 700 г)', val: 30 },
+                { label: '50 шт. (4 500 г)', val: 50 }
+              ];
+        }
+
+        presetsWrap.innerHTML = presets.map(p => `
+          <button type="button" data-pval="${p.val}" class="preset-btn mono ${p.val === activeVal ? 'active' : ''}">
+            ${p.label}
+          </button>
+        `).join('');
+
+        presetsWrap.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const v = Number(btn.getAttribute('data-pval'));
+            document.getElementById('qtyInput').value = v;
+            if (state.calcMode === 'batch') state.batchGrams = v;
+            else if (state.calcMode === 'meat') state.meatNetGrams = v;
+            else state.piecesCount = v;
+            renderAll();
+          });
+        });
+      }
+
+      function renderAll() {
+        const d = computeBatch();
+        const dish = d.dish;
+        const v = d.variant;
+
+        // Шапка и подвал
+        document.getElementById('hdrStdRef').textContent = dish.stdRef;
+        document.getElementById('hdrDishTitle').textContent = `${dish.title} • ${v.name}`;
+        document.getElementById('stampStdMid').textContent = dish.stampMid;
+        document.getElementById('stampStdBot').textContent =
+          dish.id === 'pelmeni' ? `ТТК № ${v.id} • 12,5 г/шт.` : 'ТТК № 412 • 90 г/шт.';
+        document.getElementById('footerStdInfo').textContent = dish.footerInfo;
+
+        renderSelectors();
+
+        // Вкладка 1: Сводные карточки
+        document.getElementById('kpiRawWeight').textContent = fmtG(d.rawBatch);
+        document.getElementById('kpiRawSub').textContent = d.glueTotal > 0
+          ? `Фарш ${fmtG(d.farceTotal)} + Тесто ${fmtG(d.doughTotal)} + Смазка ${fmtG(d.glueTotal)}`
+          : `Фарш ${fmtG(d.farceTotal)} + Тесто ${fmtG(d.doughTotal)}`;
+
+        document.getElementById('kpiPiecesCount').textContent = `${fmtNum(d.piecesCount, 1)} шт.`;
+        document.getElementById('kpiPiecesSub').textContent = `Масса 1 шт.: ${fmtNum(dish.pieceWeight, 1)} г`;
+
+        document.getElementById('kpiPortionsCount').textContent = `${fmtNum(d.portionsCount, 1)} порц.`;
+        document.getElementById('kpiPortionsSub').textContent = dish.portionDesc;
+
+        // Вкладка 1: Таблица сырья
+        document.getElementById('tableMainTitle').textContent = `Закладка сырья: ${v.name}`;
+        document.getElementById('tableMainSub').textContent =
+          `Расчёт Брутто (${d.cut.shortLabel}) и Нетто на партию ${fmtG(d.rawBatch)}`;
+        document.getElementById('tableRatioTag').textContent = v.ratioTag;
+
+        let rowsHtml = `
+          <tr class="group-row"><td colspan="4">I. Состав мясного фарша (выход: ${fmtG(d.farceTotal)})</td></tr>
+          <tr>
+            <td>${v.meat1Name}</td>
+            <td class="num mono">${fmtG(d.meat1Gross)}</td>
+            <td class="num mono" style="font-weight:700;">${fmtG(d.meat1Net)}</td>
+            <td style="font-size:12.5px; color:var(--ink-muted);">Зачистить от сухожилий и плёнок</td>
+          </tr>
+          <tr>
+            <td>${v.meat2Name}</td>
+            <td class="num mono">${fmtG(d.meat2Gross)}</td>
+            <td class="num mono" style="font-weight:700;">${fmtG(d.meat2Net)}</td>
+            <td style="font-size:12.5px; color:var(--ink-muted);">Обеспечивает сочность начинки</td>
+          </tr>
+        `;
+
+        d.farceExtras.forEach(item => {
+          rowsHtml += `
+            <tr>
+              <td>${item.name}</td>
+              <td class="num mono">${fmtG(item.gross)}</td>
+              <td class="num mono" style="font-weight:700;">${fmtG(item.net)}</td>
+              <td style="font-size:12.5px; color:var(--ink-muted);">${item.note}</td>
+            </tr>
+          `;
+        });
+
+        rowsHtml += `
+          <tr class="group-row"><td colspan="4">II. Пресное тесто (выход: ${fmtG(d.doughTotal)})</td></tr>
+          <tr>
+            <td>Мука пшеничная высшего сорта (всего)</td>
+            <td class="num mono">${fmtG(d.flourNet)}</td>
+            <td class="num mono" style="font-weight:700;">${fmtG(d.flourNet)}</td>
+            <td style="font-size:12.5px; color:var(--ink-muted);">${fmtG(d.flourMix)} в замес + ${fmtG(d.flourDust)} на подпыл стола</td>
+          </tr>
+          <tr>
+            <td>Вода питьевая холодная (в тесто)</td>
+            <td class="num mono">${fmtG(d.doughWater)}</td>
+            <td class="num mono" style="font-weight:700;">${fmtG(d.doughWater)}</td>
+            <td style="font-size:12.5px; color:var(--ink-muted);">Температура 18–25 °C</td>
+          </tr>
+        `;
+
+        if (d.doughEgg > 0) {
+          rowsHtml += `
+            <tr>
+              <td>Яйцо куриное (в тесто)</td>
+              <td class="num mono">${fmtG(d.doughEgg)}</td>
+              <td class="num mono" style="font-weight:700;">${fmtG(d.doughEgg)}</td>
+              <td style="font-size:12.5px; color:var(--ink-muted);">${eggHint(d.doughEgg)}</td>
+            </tr>
+          `;
+        }
+
+        rowsHtml += `
+          <tr>
+            <td>Соль поваренная пищевая (в тесто)</td>
+            <td class="num mono">${fmtG(d.doughSalt)}</td>
+            <td class="num mono" style="font-weight:700;">${fmtG(d.doughSalt)}</td>
+            <td style="font-size:12.5px; color:var(--ink-muted);">Растворить в воде перед замесом</td>
+          </tr>
+        `;
+
+        if (d.eggGlue > 0) {
+          rowsHtml += `
+            <tr class="group-row"><td colspan="4">III. Формовка полуфабриката</td></tr>
+            <tr>
+              <td>Яйцо / меланж (смазка краёв)</td>
+              <td class="num mono">${fmtG(d.eggGlue)}</td>
+              <td class="num mono" style="font-weight:700;">${fmtG(d.eggGlue)}</td>
+              <td style="font-size:12.5px; color:var(--ink-muted);">${eggHint(d.eggGlue)} — для прочной склейки при варке</td>
+            </tr>
+          `;
+        }
+
+        rowsHtml += `
+          <tr class="total-row">
+            <td>ИТОГО ВЫХОД ПОЛУФАБРИКАТА</td>
+            <td class="num mono">—</td>
+            <td class="num mono" style="color:var(--accent); font-size:15.5px;">${fmtG(d.rawBatch)}</td>
+            <td style="font-size:12px; font-weight:400; color:var(--ink-muted);">≈ ${fmtNum(d.piecesCount, 1)} шт. по ${fmtNum(dish.pieceWeight, 1)} г</td>
+          </tr>
+        `;
+
+        document.getElementById('ingredientsTableBody').innerHTML = rowsHtml;
+        document.getElementById('tableFootnote').textContent = v.footnote;
+
+        // Вкладка 2: Список закупок
+        renderShoppingTab(d);
+
+        // Вкладка 4: Экономика и бракераж
+        document.getElementById('lblPriceMeat1').textContent = `${v.meat1Name} (₽/кг)`;
+        document.getElementById('lblPriceMeat2').textContent = `${v.meat2Name} (₽/кг)`;
+        document.getElementById('ecoCostKg').textContent = fmtRub(d.econ.costPerKg);
+        document.getElementById('ecoCostPortion').textContent = fmtRub(d.econ.costPerPortion);
+        document.getElementById('ecoCostBatch').textContent = fmtRub(d.econ.totalCost);
+        document.getElementById('ecoFoodcost').textContent = fmtNum(d.econ.foodcostPct, 1) + '%';
+        document.getElementById('ecoMarginKg').textContent =
+          (d.econ.marginPerKg >= 0 ? '+' : '') + fmtRub(d.econ.marginPerKg);
+
+        renderQcTab(dish);
+
+        document.getElementById('printSummaryLine').textContent =
+          `Партия: ${fmtG(d.rawBatch)} (≈ ${fmtNum(d.piecesCount, 1)} шт.) • ${v.name} • Себестоимость: ${fmtRub(d.econ.costPerKg)}/кг`;
+      }
+
+      function renderShoppingTab(d) {
+        const v = d.variant;
+        const dishId = d.dish.id;
+        const checks = state.shopChecks[dishId] || {};
+
+        const saltItem = d.farceExtras.find(x => x.id === 'fsalt');
+        const totalSalt = d.doughSalt + (saltItem ? saltItem.net : 0);
+        const totalEggs = d.doughEgg + d.eggGlue;
+
+        const list = [
+          {
+            id: 'meat1',
+            name: `${v.meat1Name} (${d.cut.shortLabel})`,
+            sub: `чистый вес нетто: ${fmtG(d.meat1Net)}`,
+            qty: fmtG(d.meat1Gross)
+          },
+          {
+            id: 'meat2',
+            name: `${v.meat2Name} (${d.cut.shortLabel})`,
+            sub: `чистый вес нетто: ${fmtG(d.meat2Net)}`,
+            qty: fmtG(d.meat2Gross)
+          },
+          {
+            id: 'flour',
+            name: 'Мука пшеничная высшего сорта',
+            sub: `${fmtG(d.flourMix)} в замес + ${fmtG(d.flourDust)} на подпыл стола`,
+            qty: fmtG(d.flourNet)
+          }
+        ];
+
+        if (totalEggs > 0) {
+          const eggCount = Math.max(1, Math.ceil(totalEggs / 45));
+          list.push({
+            id: 'eggs',
+            name: 'Яйца куриные',
+            sub: `${fmtG(d.doughEgg)} в тесто + ${fmtG(d.eggGlue)} на смазку краёв`,
+            qty: `${eggCount} шт. (${fmtG(totalEggs)})`
+          });
+        }
+
+        d.farceExtras.forEach(item => {
+          if (item.id === 'fwater' || item.id === 'fsalt') return;
+          list.push({
+            id: item.id,
+            name: item.name,
+            sub: item.net !== item.gross ? `чистый вес нетто: ${fmtG(item.net)}` : item.note,
+            qty: fmtG(item.gross)
+          });
+        });
+
+        list.push({
+          id: 'salt',
+          name: 'Соль поваренная пищевая',
+          sub: `${fmtG(d.doughSalt)} в тесто + ${fmtG(saltItem ? saltItem.net : 0)} в фарш`,
+          qty: fmtG(totalSalt)
+        });
+
+        const doneCount = list.filter(it => !!checks[it.id]).length;
+        const pct = list.length > 0 ? Math.round((doneCount / list.length) * 100) : 0;
+
+        document.getElementById('shopBadge').textContent = `${doneCount}/${list.length}`;
+        document.getElementById('shopSub').textContent =
+          `Партия ${fmtG(d.rawBatch)} (≈ ${fmtNum(d.piecesCount, 1)} шт.) • ${v.name}`;
+        document.getElementById('shopProgText').textContent = `${doneCount} из ${list.length} (${pct}%)`;
+        document.getElementById('shopProgBar').style.width = pct + '%';
+
+        const container = document.getElementById('shopItemsContainer');
+        container.innerHTML = list.map(it => {
+          const isChecked = !!checks[it.id];
+          return `
+            <label class="shop-item ${isChecked ? 'checked' : ''}">
+              <div class="shop-left">
+                <input type="checkbox" class="shop-cb" data-id="${it.id}" ${isChecked ? 'checked' : ''} />
+                <div>
+                  <div class="shop-name">${it.name}</div>
+                  <div class="shop-sub">${it.sub}</div>
+                </div>
+              </div>
+              <div class="shop-qty mono">${it.qty}</div>
+            </label>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.shop-cb').forEach(cb => {
+          cb.addEventListener('change', e => {
+            const id = e.target.getAttribute('data-id');
+            state.shopChecks[dishId][id] = e.target.checked;
+            saveShopChecks(dishId, state.shopChecks[dishId]);
+            renderShoppingTab(computeBatch());
+          });
+        });
+
+        window.__latestShopList = list;
+      }
+
+      /* =====================================================================
+       * 7. ТЕХНОЛОГИЯ И КУХОННЫЕ ТАЙМЕРЫ (WEB AUDIO API)
+       * ===================================================================== */
+      let activeTimerIntervals = [];
+
+      function clearAllTimers() {
+        activeTimerIntervals.forEach(id => clearInterval(id));
+        activeTimerIntervals = [];
+      }
+
+      let audioCtx = null;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      function playBell() {
+        try {
+          ensureAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          [880, 1108.73, 1318.51].forEach((freq, i) => {
+            const offset = i * 0.2;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + offset);
+            gain.gain.setValueAtTime(0.001, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.3, now + offset + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.28);
+          });
+        } catch (e) {}
+      }
+
+      document.getElementById('testSoundBtn').addEventListener('click', () => {
+        playBell();
+        showToast('Звуковой сигнал таймера проверен');
+      });
+
+      function formatSec(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function renderTechnologyTab() {
+        clearAllTimers();
+        const container = document.getElementById('techStagesContainer');
+
+        if (state.dishId === 'pelmeni') {
+          document.getElementById('techHeaderTitle').textContent = 'Технология приготовления пельменей (СССР)';
+          container.innerHTML = `
+            <article class="stage-card">
+              <div class="stage-head">
+                <h3 class="stage-title serif">Этап 1. Замес и отлёжка пресного теста</h3>
+                <span class="pill pill-neutral mono">Норма: 30 мин</span>
+              </div>
+              <p style="font-size:14px;">
+                Просейте муку (оставив часть на подпыл стола). Растворите соль в холодной воде, соедините с яйцом и замесите плотное однородное тесто. Накройте плёнкой или влажной салфеткой и оставьте на <strong>30 минут</strong> для развития клейковины.
+              </p>
+              <div class="timer-box" data-seconds="1800">
+                <div class="timer-top">
+                  <div>
+                    <div class="mono" style="font-size:11px; text-transform:uppercase; opacity:0.8;">Таймер: Отлёжка теста (30:00)</div>
+                    <div class="timer-clock mono">30:00</div>
+                  </div>
+                  <div class="timer-btns">
+                    <button type="button" class="t-btn start mono">▶ Старт</button>
+                    <button type="button" class="t-btn pause mono hidden">⏸ Пауза</button>
+                    <button type="button" class="t-btn reset mono">↺ Сброс</button>
+                  </div>
+                </div>
+                <div class="timer-bar-track"><div class="timer-bar-fill" style="width: 100%;"></div></div>
+              </div>
+            </article>
+
+            <article class="stage-card">
+              <div class="stage-head">
+                <h3 class="stage-title serif">Этап 2. Измельчение мяса и охлаждение фарша</h3>
+                <span class="pill pill-neutral mono">Норма: 20 мин</span>
+              </div>
+              <p style="font-size:14px;">
+                Зачистите говядину и свинину от грубых сухожилий. Пропустите мясо с репчатым луком через мясорубку <strong>дважды</strong> (решётка 2–3 мм). Добавьте соль, чёрный перец, щепотку сахара и порциями вбейте <strong>ледяную воду</strong>. Охладите в холодильнике <strong>20 минут</strong>.
+              </p>
+              <div class="timer-box" data-seconds="1200">
+                <div class="timer-top">
+                  <div>
+                    <div class="mono" style="font-size:11px; text-transform:uppercase; opacity:0.8;">Таймер: Охлаждение фарша (20:00)</div>
+                    <div class="timer-clock mono">20:00</div>
+                  </div>
+                  <div class="timer-btns">
+                    <button type="button" class="t-btn start mono">▶ Старт</button>
+                    <button type="button" class="t-btn pause mono hidden">⏸ Пауза</button>
+                    <button type="button" class="t-btn reset mono">↺ Сброс</button>
+                  </div>
+                </div>
+                <div class="timer-bar-track"><div class="timer-bar-fill" style="width: 100%;"></div></div>
+              </div>
+            </article>
+
+            <article class="stage-card">
+              <div class="stage-head">
+                <h3 class="stage-title serif">Этап 3. Раскатка пласта (1,5–2 мм), формовка и заморозка</h3>
+                <span class="pill pill-neutral mono">Масса 1 шт.: 12,5 г</span>
+              </div>
+              <p style="font-size:14px;">
+                Раскатайте тесто в пласт толщиной <strong>1,5–2 мм</strong>, вырежьте кружки, смажьте края взбитым яйцом, выложите начинку, плотно защипните края и соедините уголки «ушком». Замораживайте в один ряд на подпылённых мукой досках при −18 °C.
+              </p>
+            </article>
+
+            <article class="stage-card highlight-boil">
+              <div class="stage-head">
+                <h3 class="stage-title serif">Этап 4. Варка после всплытия и подача</h3>
+                <span class="pill pill-accent mono">Норма: 6 мин</span>
+              </div>
+              <p style="font-size:14px;">
+                Опустите пельмени в кипящую подсоленную воду (4 л воды и 40 г соли на 1 кг п/ф). После всплытия убавьте нагрев до слабого кипения и варите <strong>6 минут</strong>. Подавайте порциями по 200 г со сливочным маслом (10 г), сметаной (25 г) или 3%-ным уксусом.
+              </p>
+              <div class="timer-box" data-seconds="360">
+                <div class="timer-top">
+                  <div>
+                    <div class="mono" style="font-size:11px; text-transform:uppercase; opacity:0.8;">Таймер: Варка после всплытия (06:00)</div>
+                    <div class="timer-clock mono" style="color: var(--accent);">06:00</div>
+                  </div>
+                  <div class="timer-btns">
+                    <button type="button" class="t-btn start boil mono">▶ Старт</button>
+                    <button type="button" class="t-btn pause mono hidden">⏸ Пауза</button>
+                    <button type="button" class="t-btn reset mono">↺ Сброс</button>
+                  </div>
+                </div>
+                <div class="timer-bar-track"><div class="timer-bar-fill boil" style="width: 100%;"></div></div>
+              </div>
+            </article>
+          `;
+        } else {
+          document.getElementById('techHeaderTitle').textContent = 'Технология приготовления хинкали';
+          container.innerHTML = `
+            <article class="stage-card">
+              <div class="stage-head">
+                <h3 class="stage-title serif">Этап 1. Замес крутого теста без яйца и отлёжка</h3>
+                <span class="pill pill-neutral mono">Отлёжка: 30 мин</span>
+              </div>
+              <p style="font-size:14px;">
+                Растворите соль в холодной воде, всыпьте просеянную муку и вымесите очень тугое пресное тесто без добавления яиц (10–12 минут). Заверните в плёнку и оставьте на <strong>30 минут</strong> для набухания клейковины.
+              </p>
+              <div class="timer-box" data-seconds="1800">
+                <div class="timer-top">
+                  <div>
+                    <div class="mono" style="font-size:11px; text-transform:uppercase; opacity:0.8;">Таймер: Отлёжка крутого теста (30:00)</div>
+                    <div class="timer-clock mono">30:00</div>
+                  </div>
+                  <div class="timer-btns">
+                    <button type="button" class="t-btn start mono">▶ Старт</button>
+                    <button type="button" class="t-btn pause mono hidden">⏸ Пауза</button>
+                    <button type="button" class="t-btn reset mono">↺ Сброс</button>
+                  </div>
+                </div>
+                <div class="timer-bar-track"><div class="timer-bar-fill" style="width: 100%;"></div></div>
+              </div>
+            </article>
+
+            <article class="stage-card">
+              <div class="stage-head">
+                <h3 class="stage-title serif">Этап 2. Приготовление фарша с ледяной водой</h3>
+                <span class="pill pill-neutral mono">Охлаждение: 20 мин</span>
+              </div>
+              <p style="font-size:14px;">
+                Измельчите зачищенное мясо с луком (и зеленью для рецепта «Калакури»). Введите соль, зиру и перец, затем порциями вбейте <strong>ледяную воду</strong> до вязкой, сочной консистенции. Уберите в холодильник на <strong>20 минут</strong>.
+              </p>
+              <div class="timer-box" data-seconds="1200">
+                <div class="timer-top">
+                  <div>
+                    <div class="mono" style="font-size:11px; text-transform:uppercase; opacity:0.8;">Таймер: Охлаждение фарша (20:00)</div>
+                    <div class="timer-clock mono">20:00</div>
+                  </div>
+                  <div class="timer-btns">
+                    <button type="button" class="t-btn start mono">▶ Старт</button>
+                    <button type="button" class="t-btn pause mono hidden">⏸ Пауза</button>
+                    <button type="button" class="t-btn reset mono">↺ Сброс</button>
+                  </div>
+                </div>
+                <div class="timer-bar-track"><div class="timer-bar-fill" style="width: 100%;"></div></div>
+              </div>
+            </article>
+
+            <article class="stage-card">
+              <div class="stage-head">
+                <h3 class="stage-title serif">Этап 3. Раскатка сочней (40 г) и лепка 18–22 складок</h3>
+                <span class="pill pill-neutral mono">Масса 1 шт.: 90 г</span>
+              </div>
+              <p style="font-size:14px;">
+                Раскатайте заготовки теста по <strong>40 г</strong> в круглые сочни (центр/дно толщиной 2,5 мм, края — 1–1,5 мм). Выложите <strong>50 г фарша</strong>, соберите по кругу <strong>18–22 складки</strong>, плотно скрутите «ножку» и ровно обрежьте верхушку.
+              </p>
+            </article>
+
+            <article class="stage-card highlight-boil">
+              <div class="stage-head">
+                <h3 class="stage-title serif">Этап 4. Варка в воронке кипятка и подача</h3>
+                <div class="boil-switch">
+                  <button type="button" data-boilsec="600" class="boil-btn active mono">Свежие (10:00)</button>
+                  <button type="button" data-boilsec="720" class="boil-btn mono">Замороженные (12:00)</button>
+                </div>
+              </div>
+              <p style="font-size:14px;">
+                Вскипятите воду (10 г соли на 1 л воды), раскрутите ложкой сильную <strong>воронку</strong> и опустите хинкали по одному. Варите при умеренном кипении <strong>10 минут (свежие)</strong> или <strong>12 минут (замороженные)</strong>. Подавайте немедленно со свежемолотым чёрным перцем.
+              </p>
+              <div id="khinkaliBoilTimer" class="timer-box" data-seconds="600">
+                <div class="timer-top">
+                  <div>
+                    <div id="khinkaliBoilSub" class="mono" style="font-size:11px; text-transform:uppercase; opacity:0.8;">Таймер: Варка свежих хинкали (10:00)</div>
+                    <div class="timer-clock mono" style="color: var(--accent);">10:00</div>
+                  </div>
+                  <div class="timer-btns">
+                    <button type="button" class="t-btn start boil mono">▶ Старт</button>
+                    <button type="button" class="t-btn pause mono hidden">⏸ Пауза</button>
+                    <button type="button" class="t-btn reset mono">↺ Сброс</button>
+                  </div>
+                </div>
+                <div class="timer-bar-track"><div class="timer-bar-fill boil" style="width: 100%;"></div></div>
+              </div>
+            </article>
+          `;
+        }
+
+        bindTimers();
+      }
+
+      function bindTimers() {
+        const ctrls = new Map();
+
+        document.querySelectorAll('.timer-box').forEach(box => {
+          let totalSec = Number(box.getAttribute('data-seconds'));
+          let remaining = totalSec;
+          let intervalId = null;
+
+          const clockEl = box.querySelector('.timer-clock');
+          const barEl = box.querySelector('.timer-bar-fill');
+          const startBtn = box.querySelector('.start');
+          const pauseBtn = box.querySelector('.pause');
+          const resetBtn = box.querySelector('.reset');
+
+          function renderClock() {
+            clockEl.textContent = formatSec(remaining);
+            const pct = totalSec > 0 ? Math.max(0, Math.min(100, (remaining / totalSec) * 100)) : 0;
+            barEl.style.width = pct + '%';
+          }
+
+          function pause() {
+            if (intervalId) {
+              clearInterval(intervalId);
+              intervalId = null;
+            }
+            startBtn.classList.remove('hidden');
+            pauseBtn.classList.add('hidden');
+          }
+
+          function reset(newSec) {
+            pause();
+            box.classList.remove('timer-ringing');
+            if (typeof newSec === 'number') {
+              totalSec = newSec;
+              box.setAttribute('data-seconds', String(newSec));
+            }
+            remaining = totalSec;
+            renderClock();
+          }
+
+          startBtn.addEventListener('click', () => {
+            ensureAudio();
+            box.classList.remove('timer-ringing');
+            if (remaining <= 0) {
+              remaining = totalSec;
+              renderClock();
+            }
+            startBtn.classList.add('hidden');
+            pauseBtn.classList.remove('hidden');
+
+            intervalId = setInterval(() => {
+              remaining--;
+              renderClock();
+              if (remaining <= 0) {
+                pause();
+                box.classList.add('timer-ringing');
+                playBell();
+                showToast('Таймер завершил работу!');
+              }
+            }, 1000);
+            activeTimerIntervals.push(intervalId);
+          });
+
+          pauseBtn.addEventListener('click', pause);
+          resetBtn.addEventListener('click', () => reset());
+
+          if (box.id) ctrls.set(box.id, { reset });
+        });
+
+        // Переключатель 10:00 / 12:00 для хинкали
+        document.querySelectorAll('.boil-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sec = Number(btn.getAttribute('data-boilsec'));
+            document.querySelectorAll('.boil-btn').forEach(b => {
+              b.classList.toggle('active', Number(b.getAttribute('data-boilsec')) === sec);
+            });
+            const sub = document.getElementById('khinkaliBoilSub');
+            if (sub) {
+              sub.textContent = sec === 600
+                ? 'Таймер: Варка свежих хинкали (10:00)'
+                : 'Таймер: Варка замороженных хинкали (12:00)';
+            }
+            const ctrl = ctrls.get('khinkaliBoilTimer');
+            if (ctrl) ctrl.reset(sec);
+          });
+        });
+      }
+
+      /* =====================================================================
+       * 8. ЛИСТ БРАКЕРАЖА
+       * ===================================================================== */
+      function renderQcTab(dish) {
+        const container = document.getElementById('qcListContainer');
+        container.innerHTML = dish.qcItems.map(txt => `
+          <label class="qc-row">
+            <input type="checkbox" class="qc-cb" />
+            <div style="font-size:14px;">${txt}</div>
+          </label>
+        `).join('');
+
+        const boxes = container.querySelectorAll('.qc-cb');
+        function updateQcStamp() {
+          const total = boxes.length;
+          let done = 0;
+          boxes.forEach(c => { if (c.checked) done++; });
+          const stamp = document.getElementById('qcStamp');
+          const label = document.getElementById('qcStampText');
+          if (done === total) {
+            stamp.style.borderColor = '#2D6A4F';
+            stamp.style.color = '#2D6A4F';
+            label.textContent = `ГОДЕН К ОТПУСКУ (${done}/${total})`;
+          } else {
+            stamp.style.borderColor = '';
+            stamp.style.color = '';
+            label.textContent = `Отмечено: ${done} из ${total}`;
+          }
+        }
+
+        boxes.forEach(cb => cb.addEventListener('change', updateQcStamp));
+        updateQcStamp();
+      }
+
+      /* =====================================================================
+       * 9. ОБРАБОТЧИКИ СОБЫТИЙ
+       * ===================================================================== */
+      // Переключение блюд
+      document.querySelectorAll('.dish-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextDish = btn.getAttribute('data-dish');
+          if (nextDish === state.dishId) return;
+          state.dishId = nextDish;
+          state.variantId = DISH_DATA[nextDish].defaultVariant;
+          state.cutType = 'boneless';
+
+          if (state.calcMode === 'meat') {
+            const v = DISH_DATA[nextDish].variants[state.variantId];
+            state.meatNetGrams = v.meat1Net + v.meat2Net;
+            document.getElementById('qtyInput').value = state.meatNetGrams;
+          } else if (state.calcMode === 'pieces') {
+            state.piecesCount = nextDish === 'pelmeni' ? 80 : 12;
+            document.getElementById('qtyInput').value = state.piecesCount;
+          }
+
+          renderAll();
+          renderTechnologyTab();
+        });
+      });
+
+      // Переключение 4 вкладок
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          state.activeTab = target;
+          document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          document.querySelectorAll('.tab-panel').forEach(p => {
+            p.classList.toggle('hidden', p.id !== 'tab-' + target);
+          });
+        });
+      });
+
+      // Переключение 3 режимов пересчёта
+      const qtyInput = document.getElementById('qtyInput');
+      const qtyLabel = document.getElementById('qtyLabel');
+      const qtyUnit = document.getElementById('qtyUnit');
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.calcMode = btn.getAttribute('data-mode');
+          document.querySelectorAll('.mode-btn').forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-mode') === state.calcMode);
+          });
+
+          const dish = DISH_DATA[state.dishId];
+          const v = dish.variants[state.variantId];
+
+          if (state.calcMode === 'batch') {
+            qtyLabel.textContent = 'Желаемый вес полуфабриката:';
+            qtyInput.value = state.batchGrams;
+            qtyInput.step = '50';
+            qtyUnit.textContent = 'г';
+          } else if (state.calcMode === 'meat') {
+            qtyLabel.textContent = 'Вес мяса на руках (нетто):';
+            state.meatNetGrams = v.meat1Net + v.meat2Net;
+            qtyInput.value = state.meatNetGrams;
+            qtyInput.step = '50';
+            qtyUnit.textContent = 'г';
+          } else {
+            qtyLabel.textContent = `Количество штук (по ${fmtNum(dish.pieceWeight, 1)} г):`;
+            state.piecesCount = state.dishId === 'pelmeni' ? 80 : 12;
+            qtyInput.value = state.piecesCount;
+            qtyInput.step = state.dishId === 'pelmeni' ? '5' : '1';
+            qtyUnit.textContent = 'шт.';
+          }
+          renderAll();
+        });
+      });
+
+      qtyInput.addEventListener('input', () => {
+        const val = Number(qtyInput.value) || 0;
+        if (state.calcMode === 'batch') state.batchGrams = val;
+        else if (state.calcMode === 'meat') state.meatNetGrams = val;
+        else state.piecesCount = val;
+        renderAll();
+      });
+
+      document.getElementById('minusBtn').addEventListener('click', () => {
+        const step = state.calcMode === 'pieces' ? (state.dishId === 'pelmeni' ? 5 : 1) : 50;
+        const min = state.calcMode === 'pieces' ? 1 : 50;
+        qtyInput.value = Math.max(min, (Number(qtyInput.value) || min) - step);
+        qtyInput.dispatchEvent(new Event('input'));
+      });
+
+      document.getElementById('plusBtn').addEventListener('click', () => {
+        const step = state.calcMode === 'pieces' ? (state.dishId === 'pelmeni' ? 5 : 1) : 50;
+        qtyInput.value = (Number(qtyInput.value) || 0) + step;
+        qtyInput.dispatchEvent(new Event('input'));
+      });
+
+      // Кнопки списка покупок
+      document.getElementById('copyShopBtn').addEventListener('click', () => {
+        const d = computeBatch();
+        const checks = state.shopChecks[d.dish.id] || {};
+        const items = window.__latestShopList || [];
+        const lines = [
+          `🛒 Дюшины рецепты — ${d.variant.name} (партия ${fmtG(d.rawBatch)}):`,
+          ...items.map(it => `${checks[it.id] ? '✅' : '⬜'} ${it.name} — ${it.qty}`)
+        ];
+        copyTextSafe(lines.join('\n'), 'Список покупок скопирован');
+      });
+
+      document.getElementById('resetShopBtn').addEventListener('click', () => {
+        const dishId = state.dishId;
+        state.shopChecks[dishId] = {};
+        saveShopChecks(dishId, {});
+        renderShoppingTab(computeBatch());
+        showToast('Отметки покупок сброшены');
+      });
+
+      // Поля ввода экономики
+      [
+        ['priceMeat1', 'meat1'],
+        ['priceMeat2', 'meat2'],
+        ['priceFlour', 'flour'],
+        ['priceSpices', 'spices'],
+        ['pricePackEnergy', 'packEnergy'],
+        ['priceRetail', 'retail']
+      ].forEach(([elId, key]) => {
+        document.getElementById(elId).addEventListener('input', e => {
+          state.prices[key] = Math.max(0, Number(e.target.value) || 0);
+          renderAll();
+        });
+      });
+
+      // Печать официального бланка ТТК на А4
+      function printOfficialBlank() {
+        document.querySelector('[data-tab="ingredients"]').click();
+        setTimeout(() => window.print(), 60);
+      }
+
+      document.getElementById('printA4Btn').addEventListener('click', printOfficialBlank);
+      document.getElementById('printA4BtnBottom').addEventListener('click', printOfficialBlank);
+
+      // Старт приложения
+      applyLaunchParams();
+      renderAll();
+      renderTechnologyTab();
+    })();
+  </script>
+</body>
+</html>
